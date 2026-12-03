@@ -1,7 +1,17 @@
+# Prerequisites (Linux)
+
+To run Docker commands without `sudo` on Linux, add your user to the `docker` group:
+
+```
+sudo usermod -aG docker $USER
+```
+
+After running this command, log out and log back in for the group changes to take effect. *(Note: WSL users with Docker Desktop integration do not need to perform this step.)*
+
 # Build the Docker Image
 
 ```
-sudo ./build-docker.sh
+./build-docker.sh
 ```
 
 # Run agy
@@ -12,11 +22,12 @@ sudo ./build-docker.sh
 
 # Clipboard support (optional)
 
-To enable clipboard support, add the following command to your `~/.xprofile`:
+`agy-sandbox.sh` automatically configures X11 forwarding and runs `xhost +local:docker` when an X11 display is detected (works on both Ubuntu Desktop and WSL2 via WSLg).
 
+Ensure that `xhost` is installed on your host machine:
 
 ```
-xhost +local:docker > /dev/null 2>&1
+sudo apt update && sudo apt install -y x11-xserver-utils
 ```
 
 # Deployment (optional)
